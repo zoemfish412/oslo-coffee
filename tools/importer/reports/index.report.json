@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://oslocoffee.com/",
+  "path": "index",
+  "timestamp": "2026-12-14T15:52:45.573Z",
+  "title": "Fresh Roasted Coffee | Oslo Coffee Roasters | Brooklyn NY",
+  "template": "home",
+  "blocks": [
+    "hero-video",
+    "cards-product",
+    "hero-banner",
+    "cards-location"
+  ],
+  "importScript": "837f0c222fee"
+}

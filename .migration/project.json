@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "oslo-coffee": {
+      "previewOrg": "zoemfish412",
+      "previewSite": "oslo-coffee",
+      "contentHostUrl": "https://content.da.live/zoemfish412/oslo-coffee/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

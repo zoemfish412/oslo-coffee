@@ -1,0 +1,193 @@
+/* cards-product: Oslo home collection tiles (.home-products)
+ * Mobile (< 768px): full-bleed centered slider with dots. 768px+: 3-up grid. */
+
+.cards-product {
+  padding-top: 40px;
+  margin-bottom: 30px;
+}
+
+.cards-product .cards-product-list {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 0;
+  margin: 0 calc(-1 * var(--section-padding-inline));
+  padding: 0 30px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-product .cards-product-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-product .cards-product-card {
+  box-sizing: border-box;
+  padding: 0 9px 30px;
+  scroll-snap-align: center;
+  text-align: center;
+}
+
+/* image: square, white ground; the side image sits under the front image */
+.cards-product .cards-product-card-image {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--background-color);
+  line-height: 0;
+}
+
+.cards-product .cards-product-image-link {
+  display: block;
+  position: relative;
+}
+
+/* the source tile image does not take the global link fade */
+.cards-product .cards-product-image-link:hover {
+  opacity: 1;
+}
+
+.cards-product .cards-product-card-image p {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-image picture {
+  display: block;
+}
+
+.cards-product .cards-product-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.cards-product .has-hover-image .cards-product-primary img {
+  position: relative;
+  z-index: 1;
+}
+
+.cards-product .has-hover-image .cards-product-hover {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-product .has-hover-image .cards-product-hover img {
+  height: 100%;
+}
+
+/* source: .product:hover .product__media--hover .product__img { opacity: 0 } */
+.cards-product .has-hover-image:hover .cards-product-primary img {
+  opacity: 0;
+}
+
+/* name + price */
+.cards-product .cards-product-card-body {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.cards-product .cards-product-card-body h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: 1px;
+}
+
+.cards-product .cards-product-card-body a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* source fades the title (not the price) while the tile is hovered, without a transition */
+.cards-product .cards-product-card:hover .cards-product-card-body h3 {
+  opacity: 0.7;
+}
+
+.cards-product .cards-product-card-body a:hover {
+  opacity: 1;
+}
+
+.cards-product .cards-product-card-body p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.cards-product .cards-product-card-body .cards-product-price {
+  color: var(--price-color);
+}
+
+/* slider dots (source slick-dots) */
+.cards-product .cards-product-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  height: 9px;
+  line-height: 0;
+}
+
+.cards-product .cards-product-dot {
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #111;
+  opacity: 0.3;
+  cursor: pointer;
+}
+
+.cards-product .cards-product-dot.active,
+.cards-product .cards-product-dot:hover,
+.cards-product .cards-product-dot:focus-visible {
+  background-color: var(--accent-light-color);
+  opacity: 1;
+}
+
+/* source timings: front image 0.3s ease, dots 0.3s ease-in-out; reduced motion swaps instantly */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-product .has-hover-image .cards-product-primary img {
+    transition: opacity 0.3s ease;
+  }
+
+  .cards-product .cards-product-dot {
+    transition: 0.3s ease-in-out;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-product {
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+
+  .cards-product .cards-product-list {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 30px;
+    margin: 0;
+    padding: 0;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .cards-product .cards-product-card {
+    padding: 0 0 36px;
+  }
+
+  .cards-product .cards-product-card-body h3 {
+    line-height: 36px;
+  }
+
+  .cards-product .cards-product-dots {
+    display: none;
+  }
+}

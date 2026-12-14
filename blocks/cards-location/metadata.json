@@ -1,0 +1,37 @@
+{
+  "variantName": "cards-location",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://oslocoffee.com/",
+  "visualCharacteristics": {
+    "sectionStylingNotes": "White band; centered H2 'Come Visit Us'; 2x2 grid (1 column on mobile) of square location photos with a royal-blue caption bar at the bottom containing white two-line address text; each tile links to a location page.",
+    "variantReason": "New variant (no existing variants of 'cards' in project). Square photo tiles in a 2x2 grid with a solid blue caption bar holding a centered two-line address.",
+    "responsiveMedia": {
+      "checked": true,
+      "widths": [
+        390,
+        1280
+      ],
+      "alternatives": false,
+      "note": "Same image source at 390px and 1280px; the *_1x1 and *_180x images are lazyload placeholders of the same asset, not alternatives."
+    }
+  },
+  "contentPattern": "Repeating look-alike tiles that wrap (2 cols desktop, 1 col mobile), each linking to a detail page: Cards.",
+  "blockStructure": {
+    "source": "get_all_blocks_catalog /block-collection/cards",
+    "columns": 2,
+    "rows": [
+      {
+        "row": "each",
+        "cells": [
+          "Image (mandatory)",
+          "Text: title, description (e.g. price / address), optional CTA link"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Grid of square photo tiles with a caption bar at the bottom. Each row is one location: cell 1 image, cell 2 address text with a link to the location page (a single link makes the whole tile clickable). 2 columns from tablet up, 1 column on mobile.",
+  "reuseGuidance": "Use for location/store or any photo tiles with a short overlaid caption that link to a detail page. For product tiles with price use cards-product."
+}

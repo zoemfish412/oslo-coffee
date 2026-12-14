@@ -1,0 +1,37 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://oslocoffee.com/",
+  "visualCharacteristics": {
+    "sectionStylingNotes": "White band; three product tiles centered (bag image 1:1 with hover alt image, product name, price in blue), carousel (slick) on mobile, grid of 3 on desktop; centered outlined 'Shop Coffee' button below. Visually hidden H2 'Perk Up Your Day...'.",
+    "variantReason": "New variant (no existing variants of 'cards' in project). Centered product tiles: square bag image with hover swap, name + price, 3-up grid on desktop, slider on mobile.",
+    "responsiveMedia": {
+      "checked": true,
+      "widths": [
+        390,
+        1280
+      ],
+      "alternatives": false,
+      "note": "Same image source at 390px and 1280px; the *_1x1 and *_180x images are lazyload placeholders of the same asset, not alternatives."
+    }
+  },
+  "contentPattern": "Repeating look-alike items each linking to a product detail page (dynamic list), wraps into a slider on mobile: Cards.",
+  "blockStructure": {
+    "source": "get_all_blocks_catalog /block-collection/cards",
+    "columns": 2,
+    "rows": [
+      {
+        "row": "each",
+        "cells": [
+          "Image (mandatory)",
+          "Text: title, description (e.g. price / address), optional CTA link"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Grid of product tiles. Each row is one product: cell 1 image (optionally a second image used as the hover swap), cell 2 product name (linked to the product page) and price. 3-up grid on desktop, horizontal scroll-snap slider on mobile.",
+  "reuseGuidance": "Use for curated product teasers on non-commerce (non drop-in) pages. For editorial cards with descriptions use cards; for location/photo tiles with caption bars use cards-location."
+}

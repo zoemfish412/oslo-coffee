@@ -1,0 +1,42 @@
+{
+  "variantName": "hero-video",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://oslocoffee.com/",
+  "visualCharacteristics": {
+    "sectionStylingNotes": "Full-bleed looping background video (oslo-cup-loop.m4v/.webm) with dark tone; white H1 over two lines (two paragraphs inside h1) and two outlined white buttons. Global nav (div.header-navs.js-heaver-navs), logo and announcement bar are excluded (handled by header migration). Photo/video background belongs to the hero block, so the section is not styled as colored.",
+    "variantReason": "New variant (no existing variants of 'hero' in project). Full-bleed background video (no still image), large left-aligned multi-line H1 and two outlined buttons.",
+    "responsiveMedia": {
+      "checked": true,
+      "widths": [
+        390,
+        1280
+      ],
+      "alternatives": false,
+      "note": "Same video element #bgvid at both widths (cover-cropped on mobile); #start-image is empty (0px height)."
+    }
+  },
+  "contentPattern": "Interactive/visual banner with full-bleed background video and overlaid heading + CTAs; text cannot be authored as default content over media.",
+  "blockStructure": {
+    "source": "get_all_blocks_catalog /block-collection/hero",
+    "columns": 1,
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Background image (optional; for hero-video a link to the video file plus optional poster image)"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Title (heading), optional subheading, call-to-action links"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Full-bleed page-opening hero with a looping, muted background video and overlaid heading plus CTA buttons. Row 1: link(s) to the video file(s) (.mp4/.m4v/.webm) and an optional poster image. Row 2: heading, optional text, CTA links.",
+  "reuseGuidance": "Use when the hero background is a video. For a still background photo use hero; for a contained inset banner use hero-banner. Video autoplay is skipped when the user prefers reduced motion (poster/first frame shown)."
+}
