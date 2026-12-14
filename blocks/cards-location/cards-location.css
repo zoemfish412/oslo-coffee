@@ -1,0 +1,124 @@
+/* source: .location-info-grid__items inside a 1140px container with 30px padding (1080px content) */
+.cards-location {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cards-location ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 60px;
+}
+
+/* source .o-layout__item: padding 0 0 15px, margin 0 0 60px */
+.cards-location .cards-location-card {
+  position: relative;
+  margin: 0 0 60px;
+  padding: 0 0 15px;
+}
+
+/* square photo with a dark #111 overlay at 20% (source u-bg-overlay--light) */
+.cards-location .cards-location-card-image {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-location .cards-location-card-image picture {
+  display: block;
+}
+
+.cards-location .cards-location-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.cards-location .cards-location-card-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgb(17 17 17);
+  opacity: 0.2;
+  pointer-events: none;
+  transition: 0.3s ease-in-out;
+}
+
+/* caption bar below the photo (source .location-info-grid__content) */
+.cards-location .cards-location-card-body {
+  margin: 0 0 30px;
+  padding: 15px;
+  background-color: var(--accent-color);
+  text-align: center;
+}
+
+.cards-location .cards-location-card-body h3,
+.cards-location .cards-location-card-body p {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: var(--heading-letter-spacing);
+  text-align: center;
+}
+
+.cards-location .cards-location-card-body a:any-link {
+  color: #fff;
+  text-decoration: none;
+  outline-width: 3px;
+  transition: 0.3s ease-in-out;
+}
+
+/* source caption text keeps full opacity on hover (global links fade to 0.7) */
+.cards-location .cards-location-card-body a:hover {
+  color: #fff;
+  opacity: 1;
+  outline-width: 0;
+}
+
+.cards-location .cards-location-card-body a:focus-visible {
+  outline: 1px auto rgb(16 16 16);
+}
+
+/* stretch the single caption link over the whole tile */
+.cards-location .is-linked .cards-location-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* source hover: the photo overlay fades out */
+.cards-location .is-linked:hover .cards-location-card-image::before {
+  opacity: 0;
+}
+
+/* source lazyload fade: only while an image is still loading, and only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-location .cards-location-card-image img {
+    transition: opacity 0.5s ease-in;
+  }
+
+  .cards-location .cards-location-card-image img.is-loading {
+    opacity: 0;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-location ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-location .cards-location-card-body {
+    margin-bottom: 0;
+  }
+}

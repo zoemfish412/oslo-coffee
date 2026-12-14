@@ -1,0 +1,42 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://oslocoffee.com/",
+  "visualCharacteristics": {
+    "sectionStylingNotes": "Contained (not full-bleed) banner ~1220x300 with background photo (sub-banner.png, coffee bags) and dark overlay; centered white text 'Get Oslo Coffee, on your doorstep, at your leisure.' and outlined 'Subscribe Now' button. Photo background belongs to the block, so section is not colored.",
+    "variantReason": "New variant (no existing variants of 'hero' in project). Contained ~300px-tall inset banner with photo + overlay, centered one-line text and single outlined CTA.",
+    "responsiveMedia": {
+      "checked": true,
+      "widths": [
+        390,
+        1280
+      ],
+      "alternatives": false,
+      "note": "Same image source at 390px and 1280px; the *_1x1 and *_180x images are lazyload placeholders of the same asset, not alternatives."
+    }
+  },
+  "contentPattern": "Text overlaid on a background photo cannot be default content; banner pattern maps to Hero (base) as an inset banner variant. Banner text is a paragraph inside an h2 at source; author it as a heading.",
+  "blockStructure": {
+    "source": "get_all_blocks_catalog /block-collection/hero",
+    "columns": 1,
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Background image (optional; for hero-video a link to the video file plus optional poster image)"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Title (heading), optional subheading, call-to-action links"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Contained inset banner with a background photo, dark overlay, centered heading/text and a single CTA. Row 1: background image. Row 2: heading, optional text, CTA link.",
+  "reuseGuidance": "Use for mid-page promotional banners (e.g. subscriptions) inside a section. For the full-bleed page-opening hero use hero or hero-video."
+}

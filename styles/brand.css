@@ -1,0 +1,96 @@
+/*
+ * Brand tokens extracted from https://oslocoffee.com/ (see migration-work/brand.json).
+ * Mobile-first: base values match the source at <=767px, overrides follow its breakpoints.
+ */
+
+:root {
+  /* colors */
+  --background-color: #fff;
+  --page-outer-color: #e4e4e4;
+  --light-color: #e4e4e4;
+  --dark-color: #222;
+  --text-color: #0e1f52;
+  --link-color: #0e1f52;
+  --link-hover-color: #0e1f52;
+  --link-hover-opacity: 0.7;
+  --accent-color: #154488;
+  --accent-light-color: #4990e2;
+  --price-color: #144fa6;
+  --heading-link-color: #59351a;
+  --button-text-color: var(--text-color);
+  --button-border-color: var(--text-color);
+  --button-hover-text-color: #fff;
+  --button-hover-background-color: var(--accent-color);
+  --button-hover-border-color: var(--accent-color);
+
+  /* fonts */
+  --body-font-family: objektiv-mk1, objektiv-mk1-fallback, sans-serif;
+  --heading-font-family: objektiv-mk1, objektiv-mk1-fallback, sans-serif;
+  --heading-font-weight: 700;
+  --heading-letter-spacing: 1px;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 13px;
+  --body-line-height: 1.875;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 26px;
+  --heading-font-size-xl: 20px;
+  --heading-font-size-l: 19px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 16px;
+
+  /* section title (default-content h2 in centered sections) */
+  --section-title-font-size: 24px;
+  --section-title-line-height: 1.8;
+
+  /* buttons */
+  --button-font-size: 13px;
+  --button-font-weight: 700;
+  --button-line-height: 30px;
+  --button-letter-spacing: 1px;
+  --button-padding: 15px 30px;
+  --button-border-width: 1px;
+  --button-border-radius: 0;
+  --button-transition: 0.3s ease-in-out;
+  --link-transition: 0.3s ease-in-out;
+
+  /* spacing */
+  --content-max-width: 1380px;
+  --section-padding-block: 0;
+  --section-padding-inline: 18px;
+  --section-margin-bottom: 30px;
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --heading-font-size-xxl: 34px;
+    --heading-font-size-xl: 26px;
+    --heading-font-size-l: 20px;
+    --heading-font-size-m: 19px;
+    --heading-font-size-s: 16px;
+    --heading-font-size-xs: 16px;
+    --section-title-line-height: 1.6;
+    --button-font-size: 20px;
+    --section-margin-bottom: 42px;
+  }
+}
+
+@media (width >= 1025px) {
+  :root {
+    --section-padding-block: 60px;
+    --section-padding-inline: 30px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --heading-font-size-xxl: 50px;
+  }
+}

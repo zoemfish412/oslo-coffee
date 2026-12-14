@@ -1,0 +1,114 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://oslocoffee.com/"
+      ],
+      "representativeUrl": "https://oslocoffee.com/",
+      "description": "Oslo Coffee home page: video hero, featured coffees, subscription banner, locations, Instagram link",
+      "blocks": [
+        {
+          "name": "hero-video",
+          "instances": [
+            "#top"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            ".js-section__home-collection .home-products"
+          ]
+        },
+        {
+          "name": "hero-banner",
+          "instances": [
+            ".js-section__home-intro .home-intro"
+          ]
+        },
+        {
+          "name": "cards-location",
+          "instances": [
+            ".js-section__home-image-grid .location-info-grid__items"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero (video background)",
+          "selector": [
+            ".js-section__header",
+            "#shopify-section-header"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-video"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Featured coffees",
+          "selector": [
+            ".js-section__home-collection",
+            "#shopify-section-template--25663351685422__1494463442222"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-product"
+          ],
+          "defaultContent": [
+            ".js-section__home-collection .section__title",
+            ".js-section__home-collection .section__link"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Subscription banner",
+          "selector": [
+            ".js-section__home-intro",
+            "#shopify-section-template--25663351685422__1559257149429"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "Come Visit Us (locations)",
+          "selector": [
+            ".js-section__home-image-grid",
+            "#shopify-section-template--25663351685422__1559854781888"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-location"
+          ],
+          "defaultContent": [
+            ".js-section__home-image-grid .location-info__title"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Instagram",
+          "selector": [
+            ".js-section__home-instagram",
+            "#shopify-section-template--25663351685422__1494466861945"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".js-section__home-instagram .home-insta-link"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}
