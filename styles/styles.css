@@ -258,6 +258,11 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
+/* published pages keep an empty section where the page metadata table was */
+main > .section:empty {
+  display: none;
+}
+
 /* full-bleed video hero: source hero sits outside the padded containers */
 main > .section.hero-video-container {
   padding: 0;
