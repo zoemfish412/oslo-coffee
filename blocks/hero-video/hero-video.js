@@ -8,13 +8,23 @@ const MIME_TYPES = {
   ogv: 'video/ogg',
 };
 
-function isVideoLink(a) {
+function toVideoUrl(value) {
+  if (!value) return null;
   try {
-    const url = new URL(a.href, window.location.href);
-    return VIDEO_EXT.test(url.pathname);
+    const url = new URL(value.trim(), window.location.href);
+    return VIDEO_EXT.test(url.pathname) ? url : null;
   } catch (e) {
-    return false;
+    return null;
   }
+}
+
+// editors may rewrite or proxy a link's href, so the link text (the authored URL) counts too
+function videoUrl(a) {
+  return toVideoUrl(a.getAttribute('href')) || toVideoUrl(a.href) || toVideoUrl(a.textContent);
+}
+
+function isVideoLink(a) {
+  return Boolean(videoUrl(a));
 }
 
 function buildVideo(links, poster) {
@@ -30,14 +40,14 @@ function buildVideo(links, poster) {
   if (poster) video.poster = poster;
 
   // webm first so capable browsers pick the lighter format
-  const sorted = [...links].sort((a, b) => {
-    const aw = /\.webm$/i.test(new URL(a.href, window.location.href).pathname) ? 0 : 1;
-    const bw = /\.webm$/i.test(new URL(b.href, window.location.href).pathname) ? 0 : 1;
+  const urls = links.map(videoUrl);
+  const sorted = urls.sort((a, b) => {
+    const aw = /\.webm$/i.test(a.pathname) ? 0 : 1;
+    const bw = /\.webm$/i.test(b.pathname) ? 0 : 1;
     return aw - bw;
   });
-  sorted.forEach((a) => {
+  sorted.forEach((url) => {
     const source = document.createElement('source');
-    const url = new URL(a.href, window.location.href);
     const ext = url.pathname.split('.').pop().toLowerCase();
     source.src = url.href;
     if (MIME_TYPES[ext]) source.type = MIME_TYPES[ext];

@@ -83,6 +83,16 @@
   margin: 0;
 }
 
+/* video-file links and the poster image are media, not content: block JS turns them into the
+   background video. Hide them wherever they still show, e.g. in the DA quick-edit canvas, which
+   wraps each paragraph in a .prosemirror-editor box and can put the authored paragraphs back. */
+.hero-video .hero-video-content p:has(picture),
+.hero-video .hero-video-content .prosemirror-editor:has(picture),
+.hero-video .hero-video-content p:has(a[href*=".mp4" i], a[href*=".m4v" i], a[href*=".webm" i], a[href*=".mov" i], a[href*=".ogv" i]),
+.hero-video .prosemirror-editor:has(a[href*=".mp4" i], a[href*=".m4v" i], a[href*=".webm" i], a[href*=".mov" i], a[href*=".ogv" i]) {
+  display: none;
+}
+
 /* source: .home-header .banner__content .btn — outlined white button */
 main .hero-video .hero-video-content p a:any-link {
   box-sizing: border-box;
